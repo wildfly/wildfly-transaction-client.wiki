@@ -13,6 +13,7 @@ mvn versions:set -DnewVersion=$VERSION -DgenerateBackupPoms=false
 git add .
 git commit -m 'Prep $VERSION release'
 git tag -a -m $VERSION $VERSION
+mvn clean install
 git push upstream main $VERSION    # Note: the branch name may be different than main
 
 mvn install deploy -Pjboss-release
@@ -32,7 +33,7 @@ mvn install deploy -Pjboss-release
   - Create the release notes, with the option of announcing the release in [Discussions](https://github.com/wildfly/wildfly-transaction-client/discussions)
 
 ### Record the release in JIRA
-  - Navigate to [wildfly-transaction-client JIRA](https://issues.redhat.com/projects/WFTC)
+  - Navigate to [wildfly-transaction-client JIRA](https://issues.redhat.com/issues/?jql=project%20%3D%20WFTC%20ORDER%20BY%20key%20DESC)
   - Go to `Releases` page
   - Edit the new release as released, and make sure all JIRA issues fixed in this release have the correct `Fixed in release` value
   - Add a new release for the next development iteration
